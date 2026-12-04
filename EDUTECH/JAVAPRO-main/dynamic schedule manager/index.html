@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDUTECH - Dynamic Workload Schedule & AI Backlog Risk Engine</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="brand-title">
+      <h1>EDUTECH Engine</h1>
+      <p>Dynamic Workload Scheduling & ML Backlog Mitigation Architecture</p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <!-- GLOBAL MODE SWITCHER TOGGLE BAR -->
+      <div class="mode-switcher-bar">
+        <button id="mode-legacy" class="mode-btn active legacy">🏛️ Legacy Mode (General Purpose)</button>
+        <button id="mode-mlim" class="mode-btn">🤖 MLIM Mode (College AI Engine)</button>
+      </div>
+
+      <!-- WEB USER AUTHENTICATION WIDGET -->
+      <div id="header-user-widget" style="display: flex; align-items: center; gap: 8px;">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="app-container">
+
+    <!-- Active Mode Description Banner -->
+    <div id="mode-banner" class="mode-banner">
+      <div id="mode-banner-text" class="mode-banner-text">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-manager">📋 Subject Workload Manager</button>
+      <button class="tab-btn" data-tab="tab-timetable">⏱️ Daily Study Hour Allocations</button>
+      <button class="tab-btn" data-tab="tab-risk-cards">🎓 College Subject Risk Cards (MLIM)</button>
+    </nav>
+
+    <!-- TAB 1: SUBJECT WORKLOAD MANAGER -->
+    <section id="tab-manager" class="tab-content active">
+      <div id="subject-form-container">
+        <!-- Add Subject Form populated by app.js -->
+      </div>
+
+      <div id="subject-table-container">
+        <!-- Subject Table populated by app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 2: DAILY STUDY HOUR ALLOCATIONS -->
+    <section id="tab-timetable" class="tab-content">
+      <div id="timetable-container">
+        <!-- Timetable Table & Chart.js Allocation populated by app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 3: COLLEGE SUBJECT RISK CARDS (MLIM MODE) -->
+    <section id="tab-risk-cards" class="tab-content">
+      <div id="mlim-risk-container">
+        <!-- Tinted Glass Risk Cards populated by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLASSMORPHIC AUTHENTICATION MODAL OVERLAY -->
+  <div id="auth-modal" class="glass-modal-overlay">
+    <div class="glass-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.3rem; font-weight: 800; color: #fff;">🔐 EDUTECH Authentication</h2>
+        <button id="btn-close-auth-modal" style="background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer;">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="auth-tab-login" class="auth-tab-btn active">🔑 Login</button>
+        <button id="auth-tab-signup" class="auth-tab-btn">📝 Sign Up (New Student)</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="web-login-form" class="auth-form-panel active">
+        <div class="input-field" style="margin-bottom: 1.25rem;">
+          <label>Email Address</label>
+          <input type="email" id="login-email" class="glass-input" placeholder="e.g. student@cit.edu.in" required>
+        </div>
+
+        <div class="input-field" style="margin-bottom: 1.5rem;">
+          <label>Password</label>
+          <input type="password" id="login-password" class="glass-input" placeholder="••••••••" required>
+        </div>
+
+        <div id="login-alert" class="auth-alert-badge" style="display: none; margin-bottom: 1rem;"></div>
+
+        <button type="submit" class="btn-glass-primary" style="width: 100%; justify-content: center; padding: 14px;">Sign In to Account ▶</button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="web-signup-form" class="auth-form-panel">
+        <div class="input-field" style="margin-bottom: 1.25rem;">
+          <label>Email Address</label>
+          <input type="email" id="signup-email" class="glass-input" placeholder="e.g. newstudent@cit.edu.in" required>
+        </div>
+
+        <div class="input-field" style="margin-bottom: 1.25rem;">
+          <label>Create Password (min 6 chars)</label>
+          <input type="password" id="signup-password" class="glass-input" placeholder="••••••••" required>
+        </div>
+
+        <div class="input-field" style="margin-bottom: 1.5rem;">
+          <label>Confirm Password</label>
+          <input type="password" id="signup-confirm-password" class="glass-input" placeholder="••••••••" required>
+        </div>
+
+        <div id="signup-alert" class="auth-alert-badge" style="display: none; margin-bottom: 1rem;"></div>
+
+        <button type="submit" class="btn-glass-primary" style="width: 100%; justify-content: center; padding: 14px;">Create Student Account ▶</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>EDUTECH - Dynamic Workload Scheduling & ML Backlog Risk Mitigation Engine | Deployable Application</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/models.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/legacy_scheduler.js"></script>
+  <script src="js/mlim_engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
